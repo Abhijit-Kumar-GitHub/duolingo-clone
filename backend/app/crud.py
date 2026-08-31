@@ -253,7 +253,7 @@ def complete_lesson(
     the streak, but at half rate and *without* touching crown/unlock
     progression — you can't grind a finished node to advance the path.
     """
-    # accuracy = int(round(100 * correct_count / max(total_exercises, 1)))
+    accuracy = int(round(100 * correct_count / max(total_exercises, 1)))
     if practice:
         # xp_earned = max(1, lesson.xp_reward // 2)
         xp_earned = max(1, 2*correct_count)
@@ -262,7 +262,7 @@ def complete_lesson(
 
     # 1) log the completion (history)
     db.add(models.UserLessonCompletion(
-        user_id=user.id, lesson_id=lesson.id, xp_earned=xp_earned, accuracy=1,
+        user_id=user.id, lesson_id=lesson.id, xp_earned=xp_earned, accuracy=accuracy,
     ))
 
     # 2) bump user totals
