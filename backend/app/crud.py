@@ -255,10 +255,9 @@ def complete_lesson(
     """
     accuracy = int(round(100 * correct_count / max(total_exercises, 1)))
     if practice:
-        # xp_earned = max(1, lesson.xp_reward // 2)
-        xp_earned = 2*correct_count
-    # else:
-        # xp_earned = lesson.xp_reward + (5 if accuracy == 100 else 0)  # small perfect-lesson bonus
+        xp_earned = max(1, lesson.xp_reward // 2)
+    else:
+        xp_earned = lesson.xp_reward + (5 if accuracy == 100 else 0)  # small perfect-lesson bonus
 
     # 1) log the completion (history)
     db.add(models.UserLessonCompletion(
